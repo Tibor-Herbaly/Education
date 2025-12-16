@@ -1,0 +1,56 @@
+
+<div class="container mt-3">
+  <div class="level-select">
+    <label>Szint:</label>
+    <select [(ngModel)]="selectedLevel" (change)="startLevel()">
+      <option *ngFor="let lvl of levels" [ngValue]="lvl">
+        {{ lvl.name }}
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="!finished">
+    <div class="stats">
+      <span>⏱ {{ elapsedSeconds }} mp</span>
+      <span>✔️ {{ correctChars }}</span>
+      <span>❌ {{ wrongChars }}</span>
+      <span>🎯 {{ accuracy }}%</span>
+    </div>
+
+    <div class="sentence">
+    <span *ngFor="let ch of sentence.split(''); let i = index"
+          [ngClass]="getCharClass(i)">
+      {{ ch === ' ' ? '␣' : ch }}
+    </span>
+    </div>
+
+    <input
+      class="input"
+      type="text"
+      [value]="userInput"
+      (input)="onInput($event)"
+      autofocus
+    />
+  </div>
+
+  <div *ngIf="finished" class="result">
+    <h2>🏁 Összesített eredmény</h2>
+
+    <p>⏱ Összidő: {{ totalTime }} mp</p>
+    <p>✔️ Helyes: {{ totalCorrect }}</p>
+    <p>❌ Hibák: {{ totalWrong }}</p>
+    <p>🎯 Pontosság: {{ totalAccuracy }}%</p>
+    <p>⌨️ WPM: {{ wpm }} (Szó / perc)</p>
+    <p>⌨️ CPM: {{ cpm }} (Karakter / perc (betű, szóköz, írásjel)</p>
+
+    <h3>❌ Elkövetett hibák</h3>
+    <ul>
+      <li *ngFor="let e of errors">
+        „{{ e.sentence }}”<br />
+        Pozíció: {{ e.position + 1 }} |
+        Várt: <strong>{{ e.expected === ' ' ? '␣' : e.expected }}</strong> |
+        Kapott: <strong>{{ e.actual === ' ' ? '␣' : e.actual }}</strong>
+      </li>
+    </ul>
+  </div>
+</div>

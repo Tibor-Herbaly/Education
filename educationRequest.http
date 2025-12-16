@@ -1,0 +1,21 @@
+GET http://localhost:8080/api/verbs
+###
+GET http://localhost:8080/api/dictionary
+###
+POST http://localhost:8080/api/dictionary/translate
+###
+POST http://localhost:8080/api/dictionary/translate
+Content-Type: application/json" \
+### Translate word
+POST http://localhost:8080/api/dictionary/translate
+Content-Type: application/json
+
+{
+  "text": "hallo",
+  "from": "de",
+  "to": "hu"
+}
+
+### Translate without body
+POST http://localhost:8080/api/dictionary/translate
+Content-Type: application/json

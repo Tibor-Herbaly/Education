@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/education?createDatabaseIfNotExist=true&useUnicode=true&serverTimezone=UTC&characterEncoding=utf8&autoReconnect=true
+    username: root
+    password: test1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  output:
+    ansi:
+      enabled: ALWAYS
+
+mailjet:
+  api-key: 698***
+  secret-key: 939***
+  sender: her****@gmail.com
+
+logging:
+  level:
+    hu.her: debug
+    org.hibernate.SQL: trace
+    org.springframework.web: info
+    org.hibernate: error
+    org.springframework.mail: DEBUG
+    javax.mail: DEBUG
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(%5p) %clr([%t]){faint} %clr(%c{0}){blue} %m%n"

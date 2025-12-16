@@ -1,0 +1,49 @@
+<div class="card" *ngIf="!finished && roundWords.length">
+  <h2>{{ index + 1 }} / {{ roundWords.length }}</h2>
+  <h1>___ {{ roundWords[index]?.word }}</h1>
+
+
+  <input
+    [(ngModel)]="input"
+    placeholder="der / die / das"
+    (keyup.enter)="submit()"
+    autofocus
+  />
+
+
+  <button (click)="submit()">OK</button>
+</div>
+
+
+<div class="card" *ngIf="finished">
+  <h2>Eredmény</h2>
+  <p><strong>{{ score }} / {{ roundWords.length }} pont</strong></p>
+
+
+  <div *ngIf="mistakes.length > 0">
+    <h3>Hibás szavak:</h3>
+    <ul>
+      <li *ngFor="let m of mistakes">
+        {{ m.word }} – helyes: <b>{{ m.correct }}</b>, te: {{ m.given }}
+      </li>
+    </ul>
+  </div>
+
+
+  <div *ngIf="mistakes.length === 0">
+    🎉 Hibátlan megoldás!
+  </div>
+
+
+  <button (click)="startRound()">Új kör (backend)</button>
+  <button *ngIf="mistakes.length" (click)="practiceMistakes()">
+    🔁 Hibás szavak gyakorlása
+  </button>
+
+
+  <hr />
+
+
+  <p>Összes kör: {{ totalRounds }}</p>
+  <p>Összes pont: {{ totalPoints }}</p>
+</div>

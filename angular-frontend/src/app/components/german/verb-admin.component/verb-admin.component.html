@@ -1,0 +1,11 @@
+<div class="container mt-3">
+  <h2>Ige Adminisztráció</h2>
+  <form (ngSubmit)="save()">
+    <input [(ngModel)]="verb.hu" name="hu" placeholder="Magyar" />
+    <input [(ngModel)]="verb.infinitiv" name="inf" placeholder="Infinitiv" />
+    <input [(ngModel)]="verb.prasens" name="pr" placeholder="Präsens" />
+    <input [(ngModel)]="verb.prateritum" name="pa" placeholder="Präteritum" />
+    <input [(ngModel)]="verb.perfekt" name="pe" placeholder="Perfekt" />
+    <button>Mentés</button>
+  </form>
+</div>

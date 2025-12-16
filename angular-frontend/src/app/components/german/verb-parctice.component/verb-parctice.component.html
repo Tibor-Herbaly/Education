@@ -1,0 +1,60 @@
+<div class="container mt-4" *ngIf="verb">
+
+  <h4 class="mb-3 text-center">Írd le a német igét</h4>
+
+  <h5 class="mt-4">📊 Statisztika</h5>
+  <table class="table table-sm table-bordered">
+    <thead>
+    <tr>
+      <th>Ige</th>
+      <th>Próbálkozás</th>
+      <th>Helyes</th>
+      <th>%</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let s of verbStats | keyvalue">
+      <td>{{ s.value.infinitiv }}</td>
+      <td>{{ s.value.total }}</td>
+      <td>{{ s.value.correct }}</td>
+      <td>
+        {{ (s.value.correct / s.value.total * 100) | number:'1.0-0' }}%
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <hr />
+  <p>Nem baj, ha szóközt ütsz (szó elején, végén), vagy nagybetűvel írod.</p>
+
+  <div class="card p-3 mb-3">
+    <h4 class="text-primary">{{ verb.infinitiv }}</h4>
+    <p><b>Präsens:</b> {{ verb.prasens }}</p>
+    <p><b>Präteritum:</b> {{ verb.prateritum }}</p>
+    <p><b>Perfekt:</b> {{ verb.perfekt }}</p>
+    <p class="text-muted">Magyar: {{ verb.hu }}</p>
+  </div>
+
+  <input
+    class="form-control mb-3"
+    [placeholder]="'Írd le: ' + currentLabel"
+    [(ngModel)]="userInput"
+    (keyup.enter)="onEnter()"
+  />
+
+  <button class="btn btn-secondary mb-3" (click)="loadVerb()">
+    🔀 Új ige
+  </button>
+
+  <ul class="list-group">
+    <li *ngFor="let a of attempts"
+        class="list-group-item d-flex justify-content-between"
+        [class.list-group-item-success]="a.correct"
+        [class.list-group-item-danger]="!a.correct">
+
+      <span>{{ a.text }}</span>
+      <small class="text-muted">({{ a.expected }})</small>
+
+    </li>
+  </ul>
+
+</div>

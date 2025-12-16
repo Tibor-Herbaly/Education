@@ -1,0 +1,63 @@
+<div class="container mt-3">
+  <h3>Verb Quiz ({{ direction === 'huToDe' ? 'Magyar → Német' : 'Német → Magyar' }})</h3>
+
+  <div *ngIf="verbs.length > 0 && !isFinished()">
+    <div class="mb-3">
+      <label><strong>Kérdés:</strong>
+        {{ direction === 'huToDe' ? verbs[currentIndex].hu : verbs[currentIndex].infinitiv }}
+      </label>
+
+      <div *ngIf="direction === 'huToDe'">
+        <input [(ngModel)]="userAnswer.infinitiv" name="infinitiv" placeholder="Infinitiv, -en" class="form-control mb-1"/>
+        <input [(ngModel)]="userAnswer.prasens" name="prasens" placeholder="Präsens, ő cselekszik" class="form-control mb-1"/>
+        <input [(ngModel)]="userAnswer.prateritum" name="prateritum" placeholder="Präteritum, sima múlt" class="form-control mb-1"/>
+        <input [(ngModel)]="userAnswer.perfekt" name="perfekt" placeholder="Perfekt, -va,-ve" class="form-control mb-1"/>
+      </div>
+
+      <div *ngIf="direction === 'deToHu'">
+        <input [(ngModel)]="userAnswer.hu" name="hu" placeholder="Magyar" class="form-control mb-1"/>
+      </div>
+
+      <button class="btn btn-primary mt-2" (click)="submit()">Következő</button>
+    </div>
+  </div>
+
+  <div *ngIf="isFinished()">
+    <h4>Eredmény: {{ totalScore }} / {{ direction === 'huToDe' ? 40 : 10 }}</h4>
+    <table class="table table-bordered">
+      <thead>
+      <tr>
+        <th>Magyar, E/3.</th>
+        <th>Infinitiv, -en</th>
+        <th>Präsens, ő cselekszik</th>
+        <th>Präteritum, sima múlt</th>
+        <th>Perfekt,-va,-ve</th>
+        <th>Felhasználó válasza</th>
+        <th>Pont</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let r of results">
+        <td>{{ r.verb.hu }}</td>
+        <td>{{ r.verb.infinitiv }}</td>
+        <td>{{ r.verb.prasens }}</td>
+        <td>{{ r.verb.prateritum }}</td>
+        <td>{{ r.verb.perfekt }}</td>
+        <td>
+          <div *ngIf="direction === 'huToDe'">
+            <div [ngClass]="{'text-success': r.user.infinitiv===r.verb.infinitiv, 'text-danger': r.user.infinitiv!==r.verb.infinitiv}">Inf: {{ r.user.infinitiv }}</div>
+            <div [ngClass]="{'text-success': r.user.prasens===r.verb.prasens, 'text-danger': r.user.prasens!==r.verb.prasens}">Präs: {{ r.user.prasens }}</div>
+            <div [ngClass]="{'text-success': r.user.prateritum===r.verb.prateritum, 'text-danger': r.user.prateritum!==r.verb.prateritum}">Prät: {{ r.user.prateritum }}</div>
+            <div [ngClass]="{'text-success': r.user.perfekt===r.verb.perfekt, 'text-danger': r.user.perfekt!==r.verb.perfekt}">Perf: {{ r.user.perfekt }}</div>
+          </div>
+          <div *ngIf="direction==='deToHu'">
+            <span [ngClass]="{'text-success': r.user.hu===r.verb.hu, 'text-danger': r.user.hu!==r.verb.hu}">{{ r.user.hu }}</span>
+          </div>
+        </td>
+        <td>{{ r.score }}</td>
+      </tr>
+      </tbody>
+    </table>
+    <button class="btn btn-success mt-3" (click)="resetQuiz()">Újra kezd</button>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.level-select {
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.sentence {
+  font-family: sans-serif;
+  font-size: 22px;
+  margin: 16px 0;
+}
+
+.correct {
+  background-color: #b9f6ca;
+}
+
+.wrong {
+  background-color: #ff8a80;
+}
+
+.pending {
+  background-color: transparent;
+}
+
+.input {
+  width: 100%;
+  font-size: 18px;
+  padding: 8px;
+}
+
+.result {
+  margin-top: 24px;
+  font-size: 16px;
+}
